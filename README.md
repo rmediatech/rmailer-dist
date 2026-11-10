@@ -67,7 +67,7 @@ gpg --verify rmailer.asc rmailer
 
 ```bash
 # Send carrier SMS notification
-rmailer send-sms --carrier verizon --number 5551234567 --msg "Deployment node 3 verified green."
+rmailer send-sms --carrier verizon --number 5551234567 --msg "Production deployment verified green."
 
 # Generate and send 6-digit OTP challenge
 rmailer otp issue --carrier att --number 5559876543
