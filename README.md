@@ -27,10 +27,12 @@
 
 ### Core Capabilities
 * **Direct Carrier Routing ($0.00 Fees)**: Native, out-of-the-box routing across all 12 major North American mobile carriers with automated primary SMS to fallback MMS cascades.
+* **Pooled SMTP Relay, Resend HTTPS & Rich MIME (`v0.5.0`)**: Pooled async RFC 5321/5322 **SMTP** (`STARTTLS`/`TLS`/`Plain`) or **Resend HTTPS**, plus `--html` multipart bodies and bounded `--attach` files (`10 MiB` per file, max `8` files).
+* **Bounded `config.env` & LAN Hub Forwarding**: Unified cross-OS `config.env` (`64 KiB` safety cap), `config init` (`0600`), masked `config show`, and `RMAILER_REMOTE_URL` dispatch forwarding.
 * **RFC 5321/5322 SMTP Smuggling Defense**: Hardened wire framing featuring RFC 5321 dot-stuffing (`\r\n.` $\to$ `\r\n..`), CRLF sanitization, and 998-byte RFC 5322 line limit enforcement.
 * **Constant-Time OTP Verification**: 6-digit cryptographically random challenges with constant-time bitwise comparison, neutralizing timing side-channel enumeration.
 * **Sliding-Window Rate Limiter**: Thread-safe per-recipient throttling to protect carrier gateway reputation and prevent SMS flooding.
-* **Single Standalone Static Binary**: Statically linked against Musl libc, self-contained, with $<15\text{MB}$ memory footprint.
+* **Single Standalone Static Binary**: Statically linked against Musl libc, self-contained, with `<15MB` runtime footprint.
 
 ---
 
@@ -80,8 +82,8 @@ gpg --verify rmailer.asc rmailer
 
 ### Option A — Single-Shot CLI (Any Language / Cron / Subprocess)
 ```bash
-# 1. Send transactional email (JSON receipt for Node/Python/PHP/Go)
-rmailer send-email --to user@example.com --from noreply@yourdomain.com --subject "Welcome" --body "Hello!" --json
+# 1. Send transactional email (plain text, HTML, or bounded attachments)
+rmailer send-email --to user@example.com --from noreply@yourdomain.com --subject "Welcome" --body "Hello!" --html "<h1>Welcome</h1>" --attach ./invoice.pdf --json
 
 # 2. Send $0-Twilio carrier SMS notification
 rmailer send-sms --carrier verizon --number 5551234567 --msg "Production deployment verified green."
@@ -112,7 +114,7 @@ rmailer daemon stop
 curl -s http://127.0.0.1:8090/healthz
 curl -s -X POST http://127.0.0.1:8090/v1/send/email \
   -H "Content-Type: application/json" \
-  -d '{"to":"user@example.com","subject":"Welcome","body":"Hello!","idempotency_key":"signup-1"}'
+  -d '{"to":"user@example.com","subject":"Welcome","body":"Hello!","html":"<p>Hello!</p>","idempotency_key":"signup-1"}'
 ```
 
 ---
