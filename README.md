@@ -76,7 +76,7 @@ gpg --verify rmailer.asc rmailer
 
 ## 🚀 Quickstart (CLI & Persistent Local HTTP Daemon)
 
-> **Live Dispatch Setup:** Run `rmailer config init` to create your `config.env` (`RESEND_API_KEY`, `RMAILER_FROM`, or your own `SMTP_HOST` / `SMTP_PORT` / `SMTP_USER` / `SMTP_PASS` relay), check it with `rmailer config show`, or pass `--dry-run` for $0.00 offline sandbox testing.
+> **Live Dispatch Setup:** Run `rmailer config init` to create your `config.env` (`RESEND_API_KEY`, `RMAILER_FROM`, or your own `SMTP_HOST` / `SMTP_PORT` / `SMTP_USER` / `SMTP_PASS` relay), check it with `rmailer config show`, or pass `--dry-run` for $0.00 offline sandbox testing. Full examples (Resend, custom SMTP, LAN hub forwarding): see [docs/CONFIGURATION.md](docs/CONFIGURATION.md).
 
 ### Option A — Single-Shot CLI (Any Language / Cron / Subprocess)
 ```bash
