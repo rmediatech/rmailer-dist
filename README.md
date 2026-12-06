@@ -4,8 +4,6 @@
 > *Zero cloud dependencies • Pure safe Rust • Musl static standalone binary • 100% Adversarial TDD Tested*
 
 [![Release](https://img.shields.io/badge/Release-v0.5.0-brightgreen.svg)](https://github.com/rmediatech/rmailer-dist/releases/tag/v0.5.0)
-[![Sovereign Lineage: 4E428019A109578B](https://img.shields.io/badge/lineage-4E428019A109578B-00e5ff.svg)](https://rmediatech.com)
-[![Standard: SOVEREIGN-SIBLING-01](https://img.shields.io/badge/standard-SOVEREIGN--SIBLING--01-green.svg)](https://rmediatech.com)
 [![Downloads](https://img.shields.io/badge/Downloads-rmediatech.com%2Fdownloads-blue.svg)](https://rmediatech.com/downloads)
 [![Reality Crucible](https://img.shields.io/badge/Reality%20Crucible-Empirically%20Verified-brightgreen.svg)](#)
 [![Twilio Fee: $0.00](https://img.shields.io/badge/Twilio_Fees-%240.00%2FSMS-brightgreen.svg)](#)
@@ -123,14 +121,6 @@ curl -s -X POST http://127.0.0.1:8090/v1/send/email \
 
 * **The Sovereign Messenger**: In Hellenic antiquity, **Hermes** was the swift messenger god who traversed boundaries between realms without answering to mortal gatekeepers or paying tolls at the crossing. He delivered authoritative messages intact, unread by prying eyes, and uncorrupted by middlemen.
 * **Sovereign Architectural Role**: In our software fleet, **`rmailer`** emancipates operators from telecom aggregators and SaaS rent extraction (Twilio, MessageBird, AWS SNS). By interfacing directly with raw carrier SMTP SMS/MMS gateways using constant-time OTP challenges, it delivers zero-cost ($0.00) message routing with zero third-party telemetry.
-
----
-
-## 🤝 Universal Sovereign Sibling Bloodline (`SOVEREIGN-SIBLING-01`)
-
-Every compiled `rmailer` release binary embeds the immutable Sovereign Lineage Watermark (`4E428019A109578B`) and canary token preimage. When sibling solutions (`sekhmet`, `phylax`, `propylea`, `vigil`, `optic`) dispatch critical security alerts or verification OTPs:
-
-* **Authenticated Sibling Ingress**: Sibling daemons execute a constant-time HMAC-SHA256 handshake ($\le 60$s anti-replay window) unlocking zero-throttle message queues and emergency SMS dispatch priority.
 
 ---
 
