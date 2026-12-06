@@ -9,8 +9,8 @@
 [![Downloads](https://img.shields.io/badge/Downloads-rmediatech.com%2Fdownloads-blue.svg)](https://rmediatech.com/downloads)
 [![Reality Crucible](https://img.shields.io/badge/Reality%20Crucible-Empirically%20Verified-brightgreen.svg)](#)
 [![Twilio Fee: $0.00](https://img.shields.io/badge/Twilio_Fees-%240.00%2FSMS-brightgreen.svg)](#)
-[![Platform](https://img.shields.io/badge/Platform-Linux%20(Musl%20Static)-blue.svg)](#)
-[![Arch](https://img.shields.io/badge/Arch-x86__64%20%7C%20aarch64-blueviolet.svg)](#)
+[![Platform](https://img.shields.io/badge/Platform-Linux%20%7C%20Windows-blue.svg)](#)
+[![Arch](https://img.shields.io/badge/Arch-x86__64-blueviolet.svg)](#)
 [![Provenance](https://img.shields.io/badge/Provenance-GPG%20Signed%20(SOVEREIGN--SIGN--01)-blueviolet.svg)](SOVEREIGN_RELEASE_KEY.asc)
 [![Security Standard](https://img.shields.io/badge/security-AGY--RULE--SOVEREIGN-green.svg)](https://rmediatech.com)
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%2FApache--2.0-blue.svg)](LICENSE)
@@ -45,12 +45,18 @@ Verified standalone binaries are distributed directly through the **[RMediaTech 
 
 ### 1-Click Stream Download & Installation
 ```bash
-# 1-Click Stream Install
+# Linux — 1-Click Stream Install
 curl -sSL https://rmediatech.com/install/rmailer | sh
 
-# Or Direct Binary Download
+# Linux — Direct Binary Download
 curl -sSL https://rmediatech.com/bin/rmailer -o rmailer
 chmod +x rmailer
+```
+
+```powershell
+# Windows (PowerShell) — Direct Binary Download
+Invoke-WebRequest -Uri "https://github.com/rmediatech/rmailer-dist/releases/download/v0.3.0/rmailer-v0.3.0-windows-x86_64.exe" -OutFile "rmailer.exe"
+.\rmailer.exe --help
 ```
 
 ### Cryptographic Provenance Verification (`SOVEREIGN-SIGN-01`)
@@ -122,7 +128,6 @@ curl -s -X POST http://127.0.0.1:8090/v1/send/email \
 Every compiled `rmailer` release binary embeds the immutable Sovereign Lineage Watermark (`4E428019A109578B`) and canary token preimage. When sibling solutions (`sekhmet`, `phylax`, `propylea`, `vigil`, `optic`) dispatch critical security alerts or verification OTPs:
 
 * **Authenticated Sibling Ingress**: Sibling daemons execute a constant-time HMAC-SHA256 handshake ($\le 60$s anti-replay window) unlocking zero-throttle message queues and emergency SMS dispatch priority.
-* **Autonomous Fleet Governance**: Governed locally and across nodes via [`sovereign-sibling`](../sovereign-sibling) and the `sibling` CLI for instant node authorization, quarantine, or revocation.
 
 ---
 
@@ -142,11 +147,9 @@ We permanently reject superficial mocks. `rmailer` is tempered across a **Tri-Di
    - Resilient against remote carrier SMTP timeout spikes, DNS MX record failures, and recipient rate-limit backpressure.
 
 ```bash
-# Verify cryptographic provenance canary via Aletheia
-$ aletheia scan /path/to/rmailer
-
 # Verify detached OpenPGP signature
-$ gpg --verify rmailer.asc rmailer
+$ gpg --verify SHA256SUMS.asc SHA256SUMS
+$ sha256sum -c SHA256SUMS --ignore-missing
 ```
 
 ---
