@@ -124,6 +124,12 @@ curl -s -X POST http://127.0.0.1:8090/v1/send/email \
 
 ---
 
+## 🔐 Tamper-Evident Provenance & Authenticated Dispatch
+
+Every `rmailer` release binary is built deterministically with embedded cryptographic build provenance and dual-signed (`SHA256SUMS` + OpenPGP) so operators can verify binary authenticity before execution. In daemon mode, `rmailer serve` also supports constant-time bearer-token and HMAC-authenticated service ingress for trusted internal automation.
+
+---
+
 ## 🧪 The Tri-Dimensional Reality Crucible (`SOVEREIGN-REALITY-3D-01`)
 
 > *"A crucible is where raw metal enters the white-hot furnace to burn away every single impurity until only pure, unbreakable gold remains."*
