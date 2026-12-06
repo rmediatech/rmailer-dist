@@ -3,7 +3,7 @@
 > **Zero-Fee Mobile Carrier SMS/MMS Gateway Router, Constant-Time OTP & RFC 5321 Smuggling Defense**  
 > *Zero cloud dependencies • Pure safe Rust • Musl static standalone binary • 100% Adversarial TDD Tested*
 
-[![Release](https://img.shields.io/badge/Release-v0.3.0-brightgreen.svg)](https://github.com/rmediatech/rmailer-dist/releases/tag/v0.3.0)
+[![Release](https://img.shields.io/badge/Release-v0.4.0-brightgreen.svg)](https://github.com/rmediatech/rmailer-dist/releases/tag/v0.4.0)
 [![Sovereign Lineage: 4E428019A109578B](https://img.shields.io/badge/lineage-4E428019A109578B-00e5ff.svg)](https://rmediatech.com)
 [![Standard: SOVEREIGN-SIBLING-01](https://img.shields.io/badge/standard-SOVEREIGN--SIBLING--01-green.svg)](https://rmediatech.com)
 [![Downloads](https://img.shields.io/badge/Downloads-rmediatech.com%2Fdownloads-blue.svg)](https://rmediatech.com/downloads)
@@ -40,8 +40,8 @@ Verified standalone binaries are distributed directly through the **[RMediaTech 
 
 | Platform | Architecture | Checksum (SHA-256) | Vault / Release Download |
 | :--- | :--- | :--- | :--- |
-| **Linux (Static Musl)** | `x86_64` | `9d4d22b40511d8e8e02f4cfdb494761784759da4a1ceb85cde54723e3d4ba9a3` | [Download (9.5 MB)](https://rmediatech.com/bin/rmailer) |
-| **Windows (PE32+)** | `x86_64` | See `SHA256SUMS` in [v0.3.0 Release](https://github.com/rmediatech/rmailer-dist/releases/tag/v0.3.0) | [Download `.exe` (12 MB)](https://github.com/rmediatech/rmailer-dist/releases/download/v0.3.0/rmailer-v0.3.0-windows-x86_64.exe) |
+| **Linux (Static Musl)** | `x86_64` | `b38760c2812368999892fd579380b518d1832505a0c935f128cbc3c43c9da2ef` | [Download (13 MB)](https://rmediatech.com/bin/rmailer) |
+| **Windows (PE32+)** | `x86_64` | `4dccf733c029c1e421cdc9d455067192a124d3f18126a8354ddae96844ac651a` | [Download `.exe` (18 MB)](https://github.com/rmediatech/rmailer-dist/releases/download/v0.4.0/rmailer-v0.4.0-windows-x86_64.exe) |
 
 ### 1-Click Stream Download & Installation
 ```bash
@@ -55,7 +55,8 @@ chmod +x rmailer
 
 ```powershell
 # Windows (PowerShell) — Direct Binary Download
-Invoke-WebRequest -Uri "https://github.com/rmediatech/rmailer-dist/releases/download/v0.3.0/rmailer-v0.3.0-windows-x86_64.exe" -OutFile "rmailer.exe"
+Invoke-WebRequest -Uri "https://github.com/rmediatech/rmailer-dist/releases/download/v0.4.0/rmailer-v0.4.0-windows-x86_64.exe" -OutFile "rmailer.exe"
+.\rmailer.exe config init
 .\rmailer.exe --help
 ```
 
@@ -75,7 +76,7 @@ gpg --verify rmailer.asc rmailer
 
 ## 🚀 Quickstart (CLI & Persistent Local HTTP Daemon)
 
-> **Live Dispatch Setup:** Set `RESEND_API_KEY="re_..."` (free tier: 3,000 emails/mo) with your verified `--from` domain, or pass `--dry-run` for $0.00 offline sandbox testing.
+> **Live Dispatch Setup:** Run `rmailer config init` to create your `config.env` (`RESEND_API_KEY`, `RMAILER_FROM`, or your own `SMTP_HOST` / `SMTP_PORT` / `SMTP_USER` / `SMTP_PASS` relay), check it with `rmailer config show`, or pass `--dry-run` for $0.00 offline sandbox testing.
 
 ### Option A — Single-Shot CLI (Any Language / Cron / Subprocess)
 ```bash

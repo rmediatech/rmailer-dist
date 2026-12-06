@@ -7,6 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [0.4.0] - 2026-12-05
+
+### Plug-and-Play Multi-Provider Architecture & Zero-Hardcoding Rebuild
+- **Unified Cross-OS `config.env` Loader (`rmailer-cli`)**: Replaced legacy hardcoded defaults and personal paths with a unified `config_loader` shared by both single-shot CLI commands and `rmailer serve` (`CLI flag > env var > config.env > neutral default`) across Linux (`~/.config/rmailer/config.env`) and Windows (`%APPDATA%\rmailer\config.env`).
+- **Bring-Your-Own Mail Provider (`rmailer-smtp`)**: Added native async RFC 5321/5322 **SMTP Relay** transport (`STARTTLS`, `TLS`, `Plain` via `lettre` + `rustls`) alongside **Resend-compatible HTTPS** (`RESEND_API_KEY` + custom `RMAILER_API_URL`) and `$0.00` simulation sandbox.
+- **New `config init` & `config show` Commands**: Generates a `0600`-permission starter `config.env` and inspects effective settings with all secrets masked.
+- **Explicit LAN Hub Forwarding (`RMAILER_REMOTE_URL` / `--remote`)**: Lets secondary devices on a LAN forward CLI dispatches through a primary `rmailer serve` hub authenticated with `RMAILER_DAEMON_TOKEN`.
+
+---
+
+## [0.3.0] - 2026-12-05
+
+### Persistent Local HTTP Daemon & Windows Support
+- Added `rmailer serve` (foreground & `--background`) with loopback-by-default bind, optional `--allow-remote` + constant-time `RMAILER_DAEMON_TOKEN` auth, SQLite WAL OTP/idempotency custody, `daemon status|attach|stop`, CLI `--json`, and Windows PE32+ (`x86_64`) support.
+
+---
+
 ## [0.2.0] - 2026-11-07
 
 ### Architectural Ground-Floor Rebuild (`SOVEREIGN-CHANGELOG-E2E-01`)
