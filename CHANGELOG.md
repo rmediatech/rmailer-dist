@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [0.5.0] - 2026-12-05
+
+### Pooled SMTP, Rich MIME (HTML + Attachments), OJP Split & Diagonal Crucible
+- **Rich Email (`--html` & `--attach`)**: Added MIME HTML + plain-text multipart bodies and bounded file attachments (`MAX_ATTACHMENT_BYTES = 10 MiB`, `MAX_ATTACHMENTS = 8`) across both Resend HTTPS (`base64`) and native SMTP (`lettre`), plus `html` JSON support on `/v1/send/email`.
+- **Pooled Async SMTP (`rmailer-smtp`)**: Switched `AsyncSmtpTransport` to connection pooling (`lettre` `pool` + `tokio1-rustls-tls`) so repeated dispatches reuse live TLS sessions instead of re-handshaking per message.
+- **Bounded Config Loader & OJP Modularity (`rmailer-cli` / `rmailer-smtp`)**: Split monolithic files into focused One-Job-Principle modules (`dispatcher.rs`, `smtp_driver.rs`, `config_loader.rs`, `config_cmd.rs`, `daemon_http.rs`, `daemon_routes_send.rs`) and enforced a `64 KiB` (`MAX_CONFIG_BYTES`) allocation-bomb cap on `config.env`.
+- **Diagonal Cross-OS Forwarding Fix (`handlers.rs`)**: Fixed `RMAILER_REMOTE_URL` forwarding so client nodes only send `--from` when explicitly supplied, preserving the Hub's authoritative `RMAILER_FROM` across Windows-to-Linux dispatches.
+
+---
+
 ## [0.4.0] - 2026-12-05
 
 ### Plug-and-Play Multi-Provider Architecture & Zero-Hardcoding Rebuild

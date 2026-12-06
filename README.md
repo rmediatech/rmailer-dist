@@ -3,7 +3,7 @@
 > **Zero-Fee Mobile Carrier SMS/MMS Gateway Router, Constant-Time OTP & RFC 5321 Smuggling Defense**  
 > *Zero cloud dependencies • Pure safe Rust • Musl static standalone binary • 100% Adversarial TDD Tested*
 
-[![Release](https://img.shields.io/badge/Release-v0.4.0-brightgreen.svg)](https://github.com/rmediatech/rmailer-dist/releases/tag/v0.4.0)
+[![Release](https://img.shields.io/badge/Release-v0.5.0-brightgreen.svg)](https://github.com/rmediatech/rmailer-dist/releases/tag/v0.5.0)
 [![Sovereign Lineage: 4E428019A109578B](https://img.shields.io/badge/lineage-4E428019A109578B-00e5ff.svg)](https://rmediatech.com)
 [![Standard: SOVEREIGN-SIBLING-01](https://img.shields.io/badge/standard-SOVEREIGN--SIBLING--01-green.svg)](https://rmediatech.com)
 [![Downloads](https://img.shields.io/badge/Downloads-rmediatech.com%2Fdownloads-blue.svg)](https://rmediatech.com/downloads)
@@ -40,8 +40,8 @@ Verified standalone binaries are distributed directly through the **[RMediaTech 
 
 | Platform | Architecture | Checksum (SHA-256) | Vault / Release Download |
 | :--- | :--- | :--- | :--- |
-| **Linux (Static Musl)** | `x86_64` | `b38760c2812368999892fd579380b518d1832505a0c935f128cbc3c43c9da2ef` | [Download (13 MB)](https://rmediatech.com/bin/rmailer) |
-| **Windows (PE32+)** | `x86_64` | `4dccf733c029c1e421cdc9d455067192a124d3f18126a8354ddae96844ac651a` | [Download `.exe` (18 MB)](https://github.com/rmediatech/rmailer-dist/releases/download/v0.4.0/rmailer-v0.4.0-windows-x86_64.exe) |
+| **Linux (Static Musl)** | `x86_64` | `1b2f5ab6645d05828b6c9b812f4541ff9742b821b0a51f7b7b0aae8168358753` | [Download (14 MB)](https://rmediatech.com/bin/rmailer) |
+| **Windows (PE32+)** | `x86_64` | `53c74c0957d57cdb53f062a58ec0ab86ff58fe01e1f23fb23d2ff94f7b6aebf6` | [Download `.exe` (19 MB)](https://github.com/rmediatech/rmailer-dist/releases/download/v0.5.0/rmailer-v0.5.0-windows-x86_64.exe) |
 
 ### 1-Click Stream Download & Installation
 ```bash
@@ -55,7 +55,7 @@ chmod +x rmailer
 
 ```powershell
 # Windows (PowerShell) — Direct Binary Download
-Invoke-WebRequest -Uri "https://github.com/rmediatech/rmailer-dist/releases/download/v0.4.0/rmailer-v0.4.0-windows-x86_64.exe" -OutFile "rmailer.exe"
+Invoke-WebRequest -Uri "https://github.com/rmediatech/rmailer-dist/releases/download/v0.5.0/rmailer-v0.5.0-windows-x86_64.exe" -OutFile "rmailer.exe"
 .\rmailer.exe config init
 .\rmailer.exe --help
 ```

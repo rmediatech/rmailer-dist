@@ -79,9 +79,9 @@ rmailer serve --background
 
 Run one primary `rmailer serve` hub on your LAN so all your devices share one rate-limiter, idempotency ledger, and mail credential:
 
-**On the Hub machine (`192.168.1.50`):**
+**On the Hub machine (`192.0.2.50`):**
 ```env
-RMAILER_LISTEN="192.168.1.50:8090"
+RMAILER_LISTEN="192.0.2.50:8090"
 RMAILER_DAEMON_TOKEN="use-a-long-random-16plus-char-secret"
 ```
 ```bash
@@ -90,7 +90,7 @@ rmailer serve --allow-remote
 
 **On Secondary Devices (laptop, workstation, etc.):**
 ```env
-RMAILER_REMOTE_URL="http://192.168.1.50:8090"
+RMAILER_REMOTE_URL="http://192.0.2.50:8090"
 RMAILER_DAEMON_TOKEN="use-a-long-random-16plus-char-secret"
 ```
 Now any `rmailer send-email` / `send-sms` / `send-otp` command on the secondary device automatically forwards to your LAN hub. *(For untrusted networks outside a private LAN, place `rmailer serve` behind a TLS reverse proxy such as `propylea`.)*
