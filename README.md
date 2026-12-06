@@ -3,7 +3,7 @@
 > **Zero-Fee Mobile Carrier SMS/MMS Gateway Router, Constant-Time OTP & RFC 5321 Smuggling Defense**  
 > *Zero cloud dependencies • Pure safe Rust • Musl static standalone binary • 100% Adversarial TDD Tested*
 
-[![Release](https://img.shields.io/badge/Release-v0.2.0-brightgreen.svg)](https://github.com/rmediatech/rmailer-dist/releases/tag/v0.2.0)
+[![Release](https://img.shields.io/badge/Release-v0.3.0-brightgreen.svg)](https://github.com/rmediatech/rmailer-dist/releases/tag/v0.3.0)
 [![Sovereign Lineage: 4E428019A109578B](https://img.shields.io/badge/lineage-4E428019A109578B-00e5ff.svg)](https://rmediatech.com)
 [![Standard: SOVEREIGN-SIBLING-01](https://img.shields.io/badge/standard-SOVEREIGN--SIBLING--01-green.svg)](https://rmediatech.com)
 [![Downloads](https://img.shields.io/badge/Downloads-rmediatech.com%2Fdownloads-blue.svg)](https://rmediatech.com/downloads)
@@ -38,9 +38,10 @@
 
 Verified standalone binaries are distributed directly through the **[RMediaTech Sovereign Binary Vault](https://rmediatech.com/downloads)**:
 
-| Platform | Architecture | Checksum (SHA-256) | Vault Download |
+| Platform | Architecture | Checksum (SHA-256) | Vault / Release Download |
 | :--- | :--- | :--- | :--- |
-| **Linux (Static Musl)** | `x86_64` | `925951ae9f7da8936b3934c56ec4738a6689e52b3abce1b580243dd6277e77dc` | [Download (8.5 MB)](https://rmediatech.com/bin/rmailer) |
+| **Linux (Static Musl)** | `x86_64` | `9d4d22b40511d8e8e02f4cfdb494761784759da4a1ceb85cde54723e3d4ba9a3` | [Download (9.5 MB)](https://rmediatech.com/bin/rmailer) |
+| **Windows (PE32+)** | `x86_64` | See `SHA256SUMS` in [v0.3.0 Release](https://github.com/rmediatech/rmailer-dist/releases/tag/v0.3.0) | [Download `.exe` (12 MB)](https://github.com/rmediatech/rmailer-dist/releases/download/v0.3.0/rmailer-v0.3.0-windows-x86_64.exe) |
 
 ### 1-Click Stream Download & Installation
 ```bash
@@ -66,17 +67,45 @@ gpg --verify rmailer.asc rmailer
 
 ---
 
-## 🚀 Quickstart
+## 🚀 Quickstart (CLI & Persistent Local HTTP Daemon)
 
+> **Live Dispatch Setup:** Set `RESEND_API_KEY="re_..."` (free tier: 3,000 emails/mo) with your verified `--from` domain, or pass `--dry-run` for $0.00 offline sandbox testing.
+
+### Option A — Single-Shot CLI (Any Language / Cron / Subprocess)
 ```bash
-# Send carrier SMS notification
+# 1. Send transactional email (JSON receipt for Node/Python/PHP/Go)
+rmailer send-email --to user@example.com --from noreply@yourdomain.com --subject "Welcome" --body "Hello!" --json
+
+# 2. Send $0-Twilio carrier SMS notification
 rmailer send-sms --carrier verizon --number 5551234567 --msg "Production deployment verified green."
 
-# Generate and send 6-digit OTP challenge
-rmailer otp issue --carrier att --number 5559876543
+# 3. Generate and send 6-digit OTP challenge
+rmailer send-otp --carrier att --number 5559876543
 
-# Run offline simulation sandbox test
+# 4. Run offline simulation sandbox test
 rmailer send-sms --dry-run --carrier tmobile --number 5550001111 --msg "Simulated ping"
+```
+
+### Option B — Persistent Local HTTP Daemon (`rmailer serve`)
+Run RMailer as a local HTTP JSON microservice (`127.0.0.1:8090`, SQLite WAL OTP/idempotency custody) in **foreground** or **background**, without interfering with CLI commands:
+
+```bash
+# Start in foreground (Ctrl+C stops cleanly)
+rmailer serve --listen 127.0.0.1:8090
+
+# Or start detached in background and return immediately
+rmailer serve --background --listen 127.0.0.1:8090
+
+# Check status, stream live events in foreground (Ctrl+C detaches), or stop
+rmailer daemon status --json
+rmailer daemon attach
+rmailer daemon stop
+
+# Call from any app via HTTP:
+curl -s http://127.0.0.1:8090/healthz
+curl -s -X POST http://127.0.0.1:8090/v1/send/email \
+  -H "Content-Type: application/json" \
+  -d '{"to":"user@example.com","subject":"Welcome","body":"Hello!","idempotency_key":"signup-1"}'
 ```
 
 ---
