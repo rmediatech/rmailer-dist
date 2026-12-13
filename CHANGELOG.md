@@ -45,7 +45,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     2. Implemented `Envelope::to_rfc5322_wire_message()` performing RFC 5321 dot-stuffing (`\r\n.` $\to$ `\r\n..`) so untrusted message bodies cannot prematurely terminate an SMTP `DATA` block (`SOVEREIGN-SMTP-SMUGGLE-DEFENSE-01`).
     3. Upgraded `OtpChallenge::verify` to execute a constant-time bitwise XOR accumulator over candidate and expected OTP bytes, eliminating timing enumeration.
     4. Added `Carrier::failover_gateway_addresses` returning deduplicated `[primary_sms_gateway, fallback_mms_gateway]` cascades across all 12 North American carriers.
-  - **Empirical Verification**: Verified via `internal adversarial test suite` and the 6-Tier Red-Team Crucible.
+  - **Empirical Verification**: Verified via the adversarial security test suite and the 6-Tier Red-Team Crucible.
 
 ---
 
