@@ -1,7 +1,7 @@
 # 📱 RMailer (`rmailer-dist`) — Official Distribution & Verification Hub
 
 > **Zero-Fee Mobile Carrier SMS/MMS Gateway Router, Constant-Time OTP & RFC 5321 Smuggling Defense**  
-> *Zero cloud dependencies • Pure safe Rust • Musl static standalone binary • 100% Adversarial TDD Tested*
+> *Zero cloud dependencies • Memory-safe native engine • Static standalone native binary • 100% Adversarial TDD Tested*
 
 [![Release](https://img.shields.io/badge/Release-v0.5.0-brightgreen.svg)](https://github.com/rmediatech/rmailer-dist/releases/tag/v0.5.0)
 [![Downloads](https://img.shields.io/badge/Downloads-rmediatech.com%2Fdownloads-blue.svg)](https://rmediatech.com/downloads)
@@ -21,7 +21,7 @@
 
 ## 🏛️ Overview
 
-**RMailer** is an enterprise-grade, zero-cloud mobile carrier SMS/MMS gateway router and constant-time OTP verification engine written in 100% safe Rust. By routing notifications and verification codes directly through carrier gateways (e.g., `5551234567@vtext.com` for Verizon, `5551234567@txt.att.net` for AT&T) via standard SMTP without proprietary third-party aggregators, RMailer completely eliminates Twilio, MessageBird, and AWS SNS fees (**$0.00/SMS**).
+**RMailer** is an enterprise-grade, zero-cloud mobile carrier SMS/MMS gateway router and constant-time OTP verification engine built as a 100% memory-safe native engine. By routing notifications and verification codes directly through carrier gateways (e.g., `5551234567@vtext.com` for Verizon, `5551234567@txt.att.net` for AT&T) via standard SMTP without proprietary third-party aggregators, RMailer completely eliminates Twilio, MessageBird, and AWS SNS fees (**$0.00/SMS**).
 
 ### Core Capabilities
 * **Direct Carrier Routing ($0.00 Fees)**: Native, out-of-the-box routing across all 12 major North American mobile carriers with automated primary SMS to fallback MMS cascades.
@@ -30,7 +30,7 @@
 * **RFC 5321/5322 SMTP Smuggling Defense**: Hardened wire framing featuring RFC 5321 dot-stuffing (`\r\n.` $\to$ `\r\n..`), CRLF sanitization, and 998-byte RFC 5322 line limit enforcement.
 * **Constant-Time OTP Verification**: 6-digit cryptographically random challenges with constant-time bitwise comparison, neutralizing timing side-channel enumeration.
 * **Sliding-Window Rate Limiter**: Thread-safe per-recipient throttling to protect carrier gateway reputation and prevent SMS flooding.
-* **Single Standalone Static Binary**: Statically linked against Musl libc, self-contained, with `<15MB` runtime footprint.
+* **Single Standalone Static Binary**: Statically linked against static libc, self-contained, with `<15MB` runtime footprint.
 
 ---
 
@@ -40,7 +40,7 @@ Verified standalone binaries are distributed directly through the **[RMediaTech 
 
 | Platform | Architecture | Checksum (SHA-256) | Vault / Release Download |
 | :--- | :--- | :--- | :--- |
-| **Linux (Static Musl)** | `x86_64` | `1b2f5ab6645d05828b6c9b812f4541ff9742b821b0a51f7b7b0aae8168358753` | [Download (14 MB)](https://rmediatech.com/bin/rmailer) |
+| **Linux (Static x86_64)** | `x86_64` | `1b2f5ab6645d05828b6c9b812f4541ff9742b821b0a51f7b7b0aae8168358753` | [Download (14 MB)](https://rmediatech.com/bin/rmailer) |
 | **Windows (PE32+)** | `x86_64` | `53c74c0957d57cdb53f062a58ec0ab86ff58fe01e1f23fb23d2ff94f7b6aebf6` | [Download `.exe` (19 MB)](https://github.com/rmediatech/rmailer-dist/releases/download/v0.5.0/rmailer-v0.5.0-windows-x86_64.exe) |
 
 ### 1-Click Stream Download & Installation
